@@ -7,6 +7,12 @@
         "text": "License Application",
         "progress": 0,
         "done": false
+      },
+      {
+        "id": "mxh7wdlihusfsh",
+        "text": "Task Application",
+        "progress": 0,
+        "done": false
       }
     ]
   }
