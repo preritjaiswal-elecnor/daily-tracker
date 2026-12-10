@@ -73,6 +73,12 @@
         "text": "FTG Laptop for Migration",
         "progress": 50,
         "done": false
+      },
+      {
+        "id": "mxh80qxqxy5hp3",
+        "text": "Elecnor CRM Data Update",
+        "progress": 0,
+        "done": false
       }
     ]
   }
