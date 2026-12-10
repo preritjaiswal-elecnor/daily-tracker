@@ -1,6 +1,13 @@
 {
   "version": 1,
   "days": {
-    "2026-12-10": []
+    "2026-12-10": [
+      {
+        "id": "mxh7w81j352w1x",
+        "text": "License Application",
+        "progress": 0,
+        "done": false
+      }
+    ]
   }
 }
