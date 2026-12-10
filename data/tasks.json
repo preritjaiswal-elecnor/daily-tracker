@@ -77,8 +77,8 @@
       {
         "id": "mxh80qxqxy5hp3",
         "text": "Elecnor CRM Data Update",
-        "progress": 0,
-        "done": false
+        "progress": 100,
+        "done": true
       }
     ]
   }
