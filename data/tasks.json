@@ -13,6 +13,12 @@
         "text": "Task Application",
         "progress": 0,
         "done": false
+      },
+      {
+        "id": "mxh7wmkmlrj0ro",
+        "text": "SharePoint Links to open in new tab",
+        "progress": 0,
+        "done": false
       }
     ]
   }
