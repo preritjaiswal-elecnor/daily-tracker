@@ -83,8 +83,8 @@
       {
         "id": "mxh811t1fojwkf",
         "text": "Elecnor CRM Users Enabled",
-        "progress": 0,
-        "done": false
+        "progress": 100,
+        "done": true
       }
     ]
   }
