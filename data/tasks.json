@@ -31,6 +31,12 @@
         "text": "Who is Who - Leaving Person Dept. Fetch",
         "progress": 0,
         "done": false
+      },
+      {
+        "id": "mxh7xt9a0jmm2n",
+        "text": "Who is Who - Python script for export adjustment",
+        "progress": 0,
+        "done": false
       }
     ]
   }
