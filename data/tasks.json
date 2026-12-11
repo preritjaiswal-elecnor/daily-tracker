@@ -123,6 +123,12 @@
         "text": "FTG Laptop for Migration",
         "progress": 50,
         "done": false
+      },
+      {
+        "id": "mxialrbzz9c66g",
+        "text": "FTG Invoice Check",
+        "progress": 0,
+        "done": false
       }
     ]
   }
