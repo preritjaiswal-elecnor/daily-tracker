@@ -129,6 +129,12 @@
         "text": "FTG Invoice Check",
         "progress": 0,
         "done": false
+      },
+      {
+        "id": "mxifmlhb9bubtd",
+        "text": "Futura Invoices",
+        "progress": 0,
+        "done": false
       }
     ]
   }
