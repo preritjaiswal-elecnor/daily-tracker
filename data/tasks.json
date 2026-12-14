@@ -6,85 +6,99 @@
         "id": "mxh7w81j352w1x",
         "text": "License Application",
         "progress": 65,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7wdlihusfsh",
         "text": "Task Application",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh7wmkmlrj0ro",
         "text": "SharePoint Links to open in new tab",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh7wv5a4oh87i",
         "text": "Who is Who - Phone Number Mapping",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh7xak6gte43a",
         "text": "Who is Who - Leaving Person Dept. Fetch",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh7xt9a0jmm2n",
         "text": "Who is Who - Python script for export adjustment",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh7xz9hrscl17",
         "text": "Who is Who - Export for users feature",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh7y85ax69tvm",
         "text": "Did You Know SharePoint Quiz edit",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7yhdizpqmky",
         "text": "Who is Who - Cost Code Mapping",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7ypcm6zcj6h",
         "text": "Internet Optus for SharePoint",
         "progress": 70,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7z1v973am3i",
         "text": "Renewables Folder Structure",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7zwr2zl2so1",
         "text": "FTG Laptop for Migration",
         "progress": 50,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh80qxqxy5hp3",
         "text": "Elecnor CRM Data Update",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       },
       {
         "id": "mxh811t1fojwkf",
         "text": "Elecnor CRM Users Enabled",
         "progress": 100,
-        "done": true
+        "done": true,
+        "comments": []
       }
     ],
     "2026-12-11": [
@@ -92,112 +106,170 @@
         "id": "mxh7w81j352w1x",
         "text": "License Application",
         "progress": 65,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7y85ax69tvm",
         "text": "Did You Know SharePoint Quiz edit",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7yhdizpqmky",
         "text": "Who is Who - Cost Code Mapping",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7ypcm6zcj6h",
         "text": "Internet Optus for SharePoint",
         "progress": 70,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7z1v973am3i",
         "text": "Renewables Folder Structure",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7zwr2zl2so1",
         "text": "FTG Laptop for Migration",
         "progress": 50,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxifmlhb9bubtd",
         "text": "Futura Invoices",
         "progress": 45,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxifn0c4n3tjv5",
         "text": "Tracker Feature Update - Remarks",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       }
     ],
     "2026-12-14": [
       {
         "id": "mxh7w81j352w1x",
         "text": "License Application",
-        "remarks": "where are we at on this? ",
         "progress": 65,
-        "done": false
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxh7w81j352w1x",
+            "by": "",
+            "at": null,
+            "text": "where are we at on this?"
+          },
+          {
+            "id": "mxmpi1cqh27wzb",
+            "by": "Prerit",
+            "text": "This is under development, applying the requested changes and mapping them in the db",
+            "at": "2026-12-14T03:21:59.024Z"
+          }
+        ]
       },
       {
         "id": "mxh7y85ax69tvm",
         "text": "Did You Know SharePoint Quiz edit",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxh7yhdizpqmky",
         "text": "Who is Who - Cost Code Mapping",
-        "remarks": "this should have been done by now",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxh7yhdizpqmky",
+            "by": "",
+            "at": null,
+            "text": "this should have been done by now"
+          }
+        ]
       },
       {
         "id": "mxh7ypcm6zcj6h",
         "text": "Internet Optus for SharePoint",
-        "remarks": "(Waiting for them to process the order, form submitted) ",
         "progress": 95,
-        "done": false
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxh7ypcm6zcj6h",
+            "by": "",
+            "at": null,
+            "text": "(Waiting for them to process the order, form submitted)"
+          }
+        ]
       },
       {
         "id": "mxh7z1v973am3i",
         "text": "Renewables Folder Structure",
-        "remarks": "Did you followed up with them?",
         "progress": 0,
-        "done": false
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxh7z1v973am3i",
+            "by": "",
+            "at": null,
+            "text": "Did you followed up with them?"
+          }
+        ]
       },
       {
         "id": "mxh7zwr2zl2so1",
         "text": "FTG Laptop for Migration",
         "progress": 50,
-        "done": false
+        "done": false,
+        "comments": []
       },
       {
         "id": "mxifmlhb9bubtd",
         "text": "Futura Invoices",
-        "remarks": "Did you followed up with them?",
         "progress": 90,
-        "done": false
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxifmlhb9bubtd",
+            "by": "",
+            "at": null,
+            "text": "Did you followed up with them?"
+          }
+        ]
       },
       {
         "id": "mxifn0c4n3tjv5",
         "text": "Tracker Feature Update - Remarks",
-        "remarks": "something should be there for you to comment as well.",
         "progress": 90,
-        "done": false
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxifn0c4n3tjv5",
+            "by": "",
+            "at": null,
+            "text": "something should be there for you to comment as well."
+          }
+        ]
       },
       {
         "id": "mxmp4c1lrr8slw",
         "text": "Node.js Update - Who is Who - Cybersecurity",
-        "remarks": "",
         "progress": 45,
-        "done": false
+        "done": false,
+        "comments": []
       }
     ]
   }
