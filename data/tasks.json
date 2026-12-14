@@ -258,8 +258,8 @@
       {
         "id": "mxifmlhb9bubtd",
         "text": "Futura Invoices",
-        "progress": 90,
-        "done": false,
+        "progress": 100,
+        "done": true,
         "comments": [
           {
             "id": "legacy-mxifmlhb9bubtd",
