@@ -11,7 +11,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-  main { max-width: 860px; margin: 32px auto; padding: 0 16px; }
+  main { max-width: 1040px; margin: 32px auto; padding: 0 16px; }
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   h1 { font-size: 22px; margin: 0; }
   #dayLabel { color: var(--muted); font-size: 14px; margin-top: 2px; }
@@ -29,6 +29,12 @@
   .c { text-align: center; width: 100px; }
   .p { width: 230px; }
   .x { width: 44px; text-align: center; }
+  .r { width: 28%; }
+  .r .task-input { color: var(--muted); font-size: 14px; }
+  tr.done .r .task-input { text-decoration: none; }
+  .task-input::placeholder { color: #b4bac4; }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 640px; }
   .task-input { width: 100%; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; font: inherit; background: transparent; color: inherit; }
   .task-input:hover { border-color: var(--line); }
   .task-input:focus { outline: none; border-color: var(--accent); background: #fff; }
@@ -69,12 +75,14 @@
 
   <div class="card">
     <div class="summary" id="summary">Loading&hellip;</div>
+    <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Task</th><th class="p">Progress</th><th class="c">Complete</th><th class="x"></th></tr>
+        <tr><th>Task</th><th class="r">Remarks</th><th class="p">Progress</th><th class="c">Complete</th><th class="x"></th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
+    </div>
     <form class="add" id="addForm">
       <input id="newTask" placeholder="Add a task and press Enter" maxlength="500" autocomplete="off">
       <button class="primary" type="submit">Add</button>
@@ -220,7 +228,7 @@ function render() {
   if (tasks.length === 0) {
     const tr = document.createElement("tr");
     tr.className = "empty";
-    tr.innerHTML = '<td colspan="4">No tasks for this day yet.</td>';
+    tr.innerHTML = '<td colspan="5">No tasks for this day yet.</td>';
     rows.replaceChildren(tr);
   } else {
     rows.replaceChildren(...tasks.map((task) => makeRow(state.date, task)));
@@ -240,6 +248,19 @@ function makeRow(date, task) {
   text.maxLength = 500;
   text.addEventListener("input", () => { task.text = text.value; scheduleSave(date, task, 1500); });
   tdText.append(text);
+
+  // Remarks
+  if (typeof task.remarks !== "string") task.remarks = "";
+  const tdRem = document.createElement("td");
+  tdRem.className = "r";
+  const remarks = document.createElement("input");
+  remarks.className = "task-input";
+  remarks.value = task.remarks;
+  remarks.maxLength = 500;
+  remarks.placeholder = "Add a remark";
+  remarks.setAttribute("aria-label", "Remarks");
+  remarks.addEventListener("input", () => { task.remarks = remarks.value; scheduleSave(date, task, 1500); });
+  tdRem.append(remarks);
 
   // Progress
   const tdProg = document.createElement("td");
@@ -301,7 +322,7 @@ function makeRow(date, task) {
   });
   tdDel.append(del);
 
-  tr.append(tdText, tdProg, tdDone, tdDel);
+  tr.append(tdText, tdRem, tdProg, tdDone, tdDel);
   return tr;
 }
 
@@ -333,7 +354,7 @@ $("addForm").addEventListener("submit", (e) => {
   const input = $("newTask");
   const text = input.value.trim();
   if (!text) return;
-  const task = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), text, progress: 0, done: false };
+  const task = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), text, remarks: "", progress: 0, done: false };
   (state.days[state.date] ||= []).push(task);
   send({ action: "upsert", date: state.date, task: { ...task } });
   input.value = "";
