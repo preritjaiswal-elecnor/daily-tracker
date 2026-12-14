@@ -307,7 +307,14 @@
         "text": "Credit Note from Futura",
         "progress": 90,
         "done": false,
-        "comments": []
+        "comments": [
+          {
+            "id": "mxn2mm6v0o03bm",
+            "by": "Prerit",
+            "text": "I have sent the mail, awaiting response",
+            "at": "2026-12-14T09:29:28.591Z"
+          }
+        ]
       }
     ]
   }
