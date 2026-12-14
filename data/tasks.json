@@ -187,8 +187,9 @@
       {
         "id": "mxifn0c4n3tjv5",
         "text": "Tracker Feature Update - Remarks",
-        "progress": 0,
-        "done": false
+        "remarks": "",
+        "progress": 100,
+        "done": true
       }
     ]
   }
