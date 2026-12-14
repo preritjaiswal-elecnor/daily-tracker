@@ -246,7 +246,14 @@
         "text": "FTG Laptop for Migration",
         "progress": 50,
         "done": false,
-        "comments": []
+        "comments": [
+          {
+            "id": "mxmplb1xa67i6x",
+            "by": "Prerit",
+            "text": "Requested from Justin, he had some doubts, which I cleared. Should be available soon from FTG",
+            "at": "2026-12-14T03:24:32.444Z"
+          }
+        ]
       },
       {
         "id": "mxifmlhb9bubtd",
