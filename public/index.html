@@ -7,7 +7,7 @@
 <style>
   :root {
     --bg: #f5f6f8; --card: #fff; --text: #1d2430; --muted: #6b7380;
-    --line: #e3e6eb; --accent: #2f6fde; --done: #1f9d55; --danger: #d64545;
+    --line: #e3e6eb; --accent: #2f6fde; --done: #1f9d55; --danger: #d64545; --soft: #f7f9fc;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
@@ -20,25 +20,27 @@
   button:hover:not(:disabled) { border-color: #c6ccd5; }
   button:disabled { opacity: .45; cursor: default; }
   button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.link { border: none; background: none; padding: 0; color: var(--accent); font-size: 13px; }
   input[type=date] { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .summary { padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  table { width: 100%; border-collapse: collapse; }
+  .summary { padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; }
   th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #fafbfc; }
-  .c { text-align: center; width: 100px; }
-  .p { width: 230px; }
+  .r { width: 30%; }
+  .p { width: 210px; }
+  .c { text-align: center; width: 96px; }
   .x { width: 44px; text-align: center; }
-  .r { width: 28%; }
-  .r .task-input { color: var(--muted); font-size: 14px; }
-  tr.done .r .task-input { text-decoration: none; }
-  .task-input::placeholder { color: #b4bac4; }
-  .table-wrap { overflow-x: auto; }
-  table { min-width: 640px; }
-  .task-input { width: 100%; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; font: inherit; background: transparent; color: inherit; }
+  .task-input { display: block; width: 100%; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; font: inherit; line-height: 1.35; background: transparent; color: inherit; resize: none; overflow: hidden; }
   .task-input:hover { border-color: var(--line); }
   .task-input:focus { outline: none; border-color: var(--accent); background: #fff; }
   tr.done .task-input { text-decoration: line-through; color: var(--muted); }
+  .remark { display: block; width: 100%; text-align: left; border: 1px solid transparent; background: transparent; padding: 6px 8px; border-radius: 6px; font-size: 14px; color: var(--text); line-height: 1.35; }
+  .remark:hover, tr.open .remark { border-color: var(--line); background: var(--soft); }
+  .remark .who { font-weight: 600; }
+  .remark .empty-note { color: #b4bac4; }
+  .remark .count { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
   .prog { display: flex; align-items: center; gap: 8px; }
   .prog input { flex: 1; min-width: 0; accent-color: var(--accent); }
   tr.done .prog input { accent-color: var(--done); }
@@ -47,15 +49,26 @@
   .del { border: none; background: none; color: var(--muted); font-size: 18px; padding: 2px 8px; }
   .del:hover { color: var(--danger); }
   .empty td { padding: 28px 16px; text-align: center; color: var(--muted); }
+  tr.thread-row td { background: var(--soft); padding: 12px 16px 16px 24px; }
+  .thread { max-width: 680px; }
+  .comment { margin-bottom: 10px; font-size: 14px; }
+  .comment .meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .comment .meta b { color: var(--text); font-size: 13px; }
+  .comment .text { white-space: pre-wrap; line-height: 1.4; }
+  .reply { display: flex; gap: 8px; align-items: flex-end; margin-top: 6px; }
+  .reply textarea { flex: 1; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; min-height: 38px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .add { display: flex; gap: 8px; padding: 12px 16px; }
   .add input { flex: 1; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
   .status { font-size: 13px; color: var(--muted); min-height: 18px; margin-top: 10px; }
   .status.error { color: var(--danger); }
-  @media (max-width: 600px) {
-    .p { width: 120px; }
-    .c { width: 64px; }
-    th, td { padding: 8px 6px; }
-  }
+  .overlay { position: fixed; inset: 0; background: rgba(20, 26, 36, .45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .overlay[hidden] { display: none; }
+  .picker { background: #fff; border-radius: 12px; padding: 24px; width: 100%; max-width: 340px; text-align: center; }
+  .picker h2 { margin: 0 0 6px; font-size: 18px; }
+  .picker p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .picker .names { display: flex; gap: 10px; justify-content: center; }
+  .picker .names button { flex: 1; padding: 10px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -74,14 +87,17 @@
   </header>
 
   <div class="card">
-    <div class="summary" id="summary">Loading&hellip;</div>
+    <div class="summary">
+      <span id="summary">Loading&hellip;</span>
+      <span id="whoami"></span>
+    </div>
     <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Task</th><th class="r">Remarks</th><th class="p">Progress</th><th class="c">Complete</th><th class="x"></th></tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+      <table>
+        <thead>
+          <tr><th>Task</th><th class="r">Remarks</th><th class="p">Progress</th><th class="c">Complete</th><th class="x"></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
     </div>
     <form class="add" id="addForm">
       <input id="newTask" placeholder="Add a task and press Enter" maxlength="500" autocomplete="off">
@@ -91,12 +107,26 @@
   <div class="status" id="status"></div>
 </main>
 
+<div class="overlay" id="picker" hidden>
+  <div class="picker">
+    <h2>Who's using the tracker?</h2>
+    <p>Your name goes on the remarks you add. This browser remembers it.</p>
+    <div class="names" id="pickerNames"></div>
+  </div>
+</div>
+
 <script>
+// ---------- Settings ----------
+const PEOPLE = ["Prerit", "Abhi"];
 const KEEP_DAYS = 30;
-const state = { days: {}, date: todayStr(), loaded: false };
+
+const state = { days: {}, date: todayStr(), loaded: false, openTask: null };
+const drafts = {};             // unsent replies, by task id
 const timers = new Map();      // waiting saves, one per task
 let queue = Promise.resolve(); // saves go to the server one after another
 let pending = 0;
+let me = null;
+try { me = localStorage.getItem("tracker-name"); } catch {}
 
 const $ = (id) => document.getElementById(id);
 const rows = $("rows"), dateInput = $("dateInput"), statusEl = $("status");
@@ -114,6 +144,39 @@ function prettyDate(s) {
   const [y, m, d] = s.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
+function prettyTime(iso) {
+  if (!iso) return "earlier";
+  return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+}
+function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+// ---------- Who am I ----------
+function showPicker() {
+  const box = $("pickerNames");
+  box.replaceChildren(...PEOPLE.map((name) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.addEventListener("click", () => {
+      me = name;
+      try { localStorage.setItem("tracker-name", name); } catch {}
+      $("picker").hidden = true;
+      showWhoami();
+      render();
+    });
+    return b;
+  }));
+  $("picker").hidden = false;
+}
+function showWhoami() {
+  const el = $("whoami");
+  el.replaceChildren();
+  if (!me) return;
+  const sw = document.createElement("button");
+  sw.className = "link";
+  sw.textContent = "switch";
+  sw.addEventListener("click", showPicker);
+  el.append(`You're ${me} · `, sw);
+}
 
 // ---------- Server ----------
 async function api(method, body) {
@@ -125,7 +188,11 @@ async function api(method, body) {
   });
   let data = null;
   try { data = await res.json(); } catch {}
-  if (!res.ok) throw new Error((data && data.error) || `Server error ${res.status}`);
+  if (!res.ok) {
+    const err = new Error((data && data.error) || `Server error ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
   return data;
 }
 
@@ -140,7 +207,7 @@ function send(op) {
         if (pending === 0 && timers.size === 0) setStatus("All changes saved");
         return data;
       } catch (e) {
-        if (attempt === 4) {
+        if (attempt === 4 || (e.status >= 400 && e.status < 500 && e.status !== 409)) {
           pending--;
           setStatus("Couldn't save: " + e.message + " Please refresh the page.", true);
           return null;
@@ -158,16 +225,20 @@ function scheduleSave(date, task, delay) {
   setStatus("Unsaved changes…");
   const timer = setTimeout(() => {
     timers.delete(key);
-    send({ action: "upsert", date, task: { ...task } });
+    send({ action: "upsert", date, task: plainTask(task) });
   }, delay);
   timers.set(key, { timer, date, task });
+}
+
+function plainTask(t) {
+  return { id: t.id, text: t.text, progress: t.progress, done: t.done };
 }
 
 function flushAll() {
   for (const [key, { timer, date, task }] of timers) {
     clearTimeout(timer);
     timers.delete(key);
-    send({ action: "upsert", date, task: { ...task } });
+    send({ action: "upsert", date, task: plainTask(task) });
   }
 }
 
@@ -176,11 +247,25 @@ function setStatus(msg, isError = false) {
   statusEl.classList.toggle("error", isError);
 }
 
+// Older data had one "remarks" box: show it as the first comment.
+function normalize(days) {
+  for (const list of Object.values(days)) {
+    for (const t of list) {
+      if (!Array.isArray(t.comments)) t.comments = [];
+      if (typeof t.remarks === "string" && t.remarks.trim() && t.comments.length === 0) {
+        t.comments.push({ id: "legacy-" + t.id, by: "", at: null, text: t.remarks.trim() });
+      }
+      delete t.remarks;
+    }
+  }
+  return days;
+}
+
 // ---------- Loading ----------
 async function load() {
   try {
     const data = await api("GET");
-    state.days = data.days || {};
+    state.days = normalize(data.days || {});
     state.loaded = true;
   } catch (e) {
     $("summary").textContent = "Couldn't load tasks.";
@@ -197,7 +282,7 @@ async function startToday() {
   if (state.date !== t || state.days[t]) return;
   const data = await send({ action: "carry", date: t });
   if (data && timers.size === 0) {
-    state.days = data.days || {};
+    state.days = normalize(data.days || {});
     render();
   }
 }
@@ -208,7 +293,7 @@ async function refresh() {
   try {
     const data = await api("GET");
     if (pending > 0 || timers.size > 0 || rows.contains(document.activeElement)) return;
-    state.days = data.days || {};
+    state.days = normalize(data.days || {});
     render();
   } catch {}
 }
@@ -231,36 +316,73 @@ function render() {
     tr.innerHTML = '<td colspan="5">No tasks for this day yet.</td>';
     rows.replaceChildren(tr);
   } else {
-    rows.replaceChildren(...tasks.map((task) => makeRow(state.date, task)));
+    const out = [];
+    for (const task of tasks) {
+      out.push(makeRow(state.date, task));
+      if (state.openTask === task.id) out.push(makeThread(state.date, task));
+    }
+    rows.replaceChildren(...out);
   }
+  rows.querySelectorAll("textarea.task-input").forEach(grow);
   updateSummary();
+}
+
+function grow(el) {
+  el.style.height = "auto";
+  el.style.height = el.scrollHeight + 2 + "px";
 }
 
 function makeRow(date, task) {
   const tr = document.createElement("tr");
   tr.classList.toggle("done", task.done);
+  tr.classList.toggle("open", state.openTask === task.id);
 
-  // Task
+  // Task (wraps onto more lines when long)
   const tdText = document.createElement("td");
-  const text = document.createElement("input");
+  const text = document.createElement("textarea");
   text.className = "task-input";
+  text.rows = 1;
   text.value = task.text;
   text.maxLength = 500;
-  text.addEventListener("input", () => { task.text = text.value; scheduleSave(date, task, 1500); });
+  text.setAttribute("aria-label", "Task");
+  text.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); text.blur(); } });
+  text.addEventListener("input", () => {
+    text.value = text.value.replace(/\n/g, " ");
+    task.text = text.value;
+    grow(text);
+    scheduleSave(date, task, 1500);
+  });
   tdText.append(text);
 
-  // Remarks
-  if (typeof task.remarks !== "string") task.remarks = "";
+  // Remarks: latest comment, click to open the thread
   const tdRem = document.createElement("td");
   tdRem.className = "r";
-  const remarks = document.createElement("input");
-  remarks.className = "task-input";
-  remarks.value = task.remarks;
-  remarks.maxLength = 500;
-  remarks.placeholder = "Add a remark";
-  remarks.setAttribute("aria-label", "Remarks");
-  remarks.addEventListener("input", () => { task.remarks = remarks.value; scheduleSave(date, task, 1500); });
-  tdRem.append(remarks);
+  const rem = document.createElement("button");
+  rem.className = "remark";
+  const last = task.comments[task.comments.length - 1];
+  if (last) {
+    const who = document.createElement("span");
+    who.className = "who";
+    who.textContent = (last.by || "Earlier note") + ": ";
+    rem.append(who, last.text);
+    if (task.comments.length > 1) {
+      const count = document.createElement("span");
+      count.className = "count";
+      count.textContent = `${task.comments.length} remarks`;
+      rem.append(count);
+    }
+  } else {
+    const e = document.createElement("span");
+    e.className = "empty-note";
+    e.textContent = "Add a remark";
+    rem.append(e);
+  }
+  rem.addEventListener("click", () => {
+    state.openTask = state.openTask === task.id ? null : task.id;
+    render();
+    if (state.openTask) rows.querySelector(".reply textarea")?.focus();
+  });
+  tdRem.append(rem);
 
   // Progress
   const tdProg = document.createElement("td");
@@ -317,12 +439,75 @@ function makeRow(date, task) {
     const list = state.days[date] || [];
     const i = list.indexOf(task);
     if (i !== -1) list.splice(i, 1);
+    if (state.openTask === task.id) state.openTask = null;
     send({ action: "delete", date, id: task.id });
     render();
   });
   tdDel.append(del);
 
   tr.append(tdText, tdRem, tdProg, tdDone, tdDel);
+  return tr;
+}
+
+function makeThread(date, task) {
+  const tr = document.createElement("tr");
+  tr.className = "thread-row";
+  const td = document.createElement("td");
+  td.colSpan = 5;
+  const box = document.createElement("div");
+  box.className = "thread";
+
+  for (const c of task.comments) {
+    const div = document.createElement("div");
+    div.className = "comment";
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const b = document.createElement("b");
+    b.textContent = c.by || "Earlier note";
+    meta.append(b, " · " + prettyTime(c.at));
+    const body = document.createElement("div");
+    body.className = "text";
+    body.textContent = c.text;
+    div.append(meta, body);
+    box.append(div);
+  }
+
+  const form = document.createElement("form");
+  form.className = "reply";
+  const ta = document.createElement("textarea");
+  ta.rows = 2;
+  ta.maxLength = 1000;
+  ta.placeholder = me ? `Add a remark as ${me}…` : "Add a remark…";
+  ta.value = drafts[task.id] || "";
+  ta.addEventListener("input", () => { drafts[task.id] = ta.value; });
+  ta.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); }
+  });
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.type = "submit";
+  btn.textContent = "Send";
+  form.append(ta, btn);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!me) { showPicker(); return; }
+    const textValue = ta.value.trim();
+    if (!textValue) return;
+    const comment = { id: newId(), by: me, text: textValue };
+    task.comments.push({ ...comment, at: new Date().toISOString() });
+    delete drafts[task.id];
+    send({ action: "comment", date, taskId: task.id, comment });
+    render();
+    rows.querySelector(".reply textarea")?.focus();
+  });
+
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = "Ctrl + Enter to send. Click the remark again to close.";
+
+  box.append(form, hint);
+  td.append(box);
+  tr.append(td);
   return tr;
 }
 
@@ -339,6 +524,7 @@ function goTo(date) {
   if (date < oldestDay() || date > todayStr()) return;
   flushAll();
   state.date = date;
+  state.openTask = null;
   render();
   startToday();
 }
@@ -354,9 +540,9 @@ $("addForm").addEventListener("submit", (e) => {
   const input = $("newTask");
   const text = input.value.trim();
   if (!text) return;
-  const task = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), text, remarks: "", progress: 0, done: false };
+  const task = { id: newId(), text, progress: 0, done: false, comments: [] };
   (state.days[state.date] ||= []).push(task);
-  send({ action: "upsert", date: state.date, task: { ...task } });
+  send({ action: "upsert", date: state.date, task: plainTask(task) });
   input.value = "";
   render();
   input.focus();
@@ -368,8 +554,11 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("beforeunload", (e) => {
   if (timers.size > 0 || pending > 0) { flushAll(); e.preventDefault(); e.returnValue = ""; }
 });
+window.addEventListener("resize", () => rows.querySelectorAll("textarea.task-input").forEach(grow));
 setInterval(refresh, 30000);
 
+if (!PEOPLE.includes(me)) { me = null; showPicker(); }
+showWhoami();
 load();
 </script>
 </body>
