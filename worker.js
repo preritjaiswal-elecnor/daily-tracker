@@ -83,6 +83,7 @@ function validate(op, now) {
       task: {
         id: t.id,
         text: String(t.text ?? "").slice(0, 500),
+        remarks: String(t.remarks ?? "").slice(0, 500),
         progress: Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0,
         done: t.done === true,
       },
