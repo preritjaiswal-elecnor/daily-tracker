@@ -4,6 +4,7 @@
 
 const DATA_PATH = "data/tasks.json";
 const KEEP_DAYS = 30;
+const MAX_COMMENTS = 50; // per task
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ID_RE = /^[a-zA-Z0-9_-]{1,40}$/;
 
@@ -66,7 +67,7 @@ async function applyOp(env, op) {
 function validate(op, now) {
   if (!op || typeof op !== "object") throw httpError(400, "Invalid request.");
   const { action, date } = op;
-  if (!["upsert", "delete", "carry"].includes(action)) throw httpError(400, "Unknown action.");
+  if (!["upsert", "delete", "carry", "comment"].includes(action)) throw httpError(400, "Unknown action.");
   if (typeof date !== "string" || !DATE_RE.test(date)) throw httpError(400, "Invalid date.");
 
   const oldest = addDays(now, -(KEEP_DAYS - 1));
@@ -83,11 +84,18 @@ function validate(op, now) {
       task: {
         id: t.id,
         text: String(t.text ?? "").slice(0, 500),
-        remarks: String(t.remarks ?? "").slice(0, 500),
         progress: Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0,
         done: t.done === true,
       },
     };
+  }
+  if (action === "comment") {
+    const c = op.comment || {};
+    if (typeof op.taskId !== "string" || !ID_RE.test(op.taskId)) throw httpError(400, "Invalid task id.");
+    if (typeof c.id !== "string" || !ID_RE.test(c.id)) throw httpError(400, "Invalid comment id.");
+    const text = String(c.text ?? "").trim().slice(0, 1000);
+    if (!text) throw httpError(400, "The comment is empty.");
+    return { action, date, taskId: op.taskId, comment: { id: c.id, by: String(c.by ?? "").slice(0, 40), text } };
   }
   if (action === "delete") {
     if (typeof op.id !== "string" || !ID_RE.test(op.id)) throw httpError(400, "Invalid task id.");
@@ -112,12 +120,23 @@ function mutate(data, op) {
   if (op.action === "upsert") {
     const i = list.findIndex((t) => t.id === op.task.id);
     if (i === -1) {
-      list.push(op.task);
+      list.push({ ...op.task, comments: [] });
       return true;
     }
     const before = JSON.stringify(list[i]);
-    list[i] = op.task;
-    return before !== JSON.stringify(op.task);
+    // Comments are only changed by the "comment" action, never by an edit.
+    list[i] = { ...op.task, comments: list[i].comments || [] };
+    return before !== JSON.stringify(list[i]);
+  }
+
+  if (op.action === "comment") {
+    const task = list.find((t) => t.id === op.taskId);
+    if (!task) throw httpError(404, "That task was deleted.");
+    task.comments = task.comments || [];
+    if (task.comments.some((c) => c.id === op.comment.id)) return false;
+    task.comments.push({ ...op.comment, at: new Date().toISOString() });
+    if (task.comments.length > MAX_COMMENTS) task.comments = task.comments.slice(-MAX_COMMENTS);
+    return true;
   }
 
   if (op.action === "delete") {
@@ -127,6 +146,20 @@ function mutate(data, op) {
     return true;
   }
   return false;
+}
+
+// Older versions had a single "remarks" box: turn it into the first comment.
+function normalize(data) {
+  for (const list of Object.values(data.days)) {
+    if (!Array.isArray(list)) continue;
+    for (const t of list) {
+      if (!Array.isArray(t.comments)) t.comments = [];
+      if (typeof t.remarks === "string" && t.remarks.trim() && t.comments.length === 0) {
+        t.comments.push({ id: "legacy-" + t.id, by: "", at: null, text: t.remarks.trim() });
+      }
+      delete t.remarks;
+    }
+  }
 }
 
 // Remove days older than 30 days (today counts as day 1).
@@ -186,6 +219,7 @@ async function readData(env) {
     throw httpError(500, `${DATA_PATH} in GitHub isn't valid JSON. Fix or delete that file.`);
   }
   if (!data.days || typeof data.days !== "object") data.days = {};
+  normalize(data);
   return { data, sha: file.sha };
 }
 
