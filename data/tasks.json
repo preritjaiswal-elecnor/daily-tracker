@@ -683,7 +683,14 @@
         "text": "License Application - Automation Test Run",
         "progress": 50,
         "done": false,
-        "comments": []
+        "comments": [
+          {
+            "id": "mxr6a19sqg6ogf",
+            "by": "Prerit",
+            "text": "Successful with my bots",
+            "at": "2026-12-17T06:22:40.654Z"
+          }
+        ]
       }
     ]
   }
