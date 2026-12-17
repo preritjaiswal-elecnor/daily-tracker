@@ -618,6 +618,13 @@
         "progress": 100,
         "done": true,
         "comments": []
+      },
+      {
+        "id": "mxqus1lj1kmr6n",
+        "text": "License Application - Database Config",
+        "progress": 0,
+        "done": false,
+        "comments": []
       }
     ]
   }
