@@ -635,7 +635,14 @@
         "text": "Credit Notes FTG - Bianca",
         "progress": 70,
         "done": false,
-        "comments": []
+        "comments": [
+          {
+            "id": "mxqyf5tkwae9hy",
+            "by": "Prerit",
+            "text": "Working with Bianca",
+            "at": "2026-12-17T02:42:45.684Z"
+          }
+        ]
       },
       {
         "id": "mxqur8lrw7ao3f",
