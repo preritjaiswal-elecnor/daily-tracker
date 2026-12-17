@@ -647,8 +647,8 @@
       {
         "id": "mxqur8lrw7ao3f",
         "text": "Automate Tracker",
-        "progress": 0,
-        "done": false,
+        "progress": 100,
+        "done": true,
         "comments": []
       },
       {
