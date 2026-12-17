@@ -578,8 +578,8 @@
       {
         "id": "mxo7mwtrtbahwk",
         "text": "Elecnor CRM - Mapping emails in DB",
-        "progress": 0,
-        "done": false,
+        "progress": 100,
+        "done": true,
         "comments": []
       },
       {
