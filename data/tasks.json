@@ -625,6 +625,13 @@
         "progress": 100,
         "done": true,
         "comments": []
+      },
+      {
+        "id": "mxqusa5rj0w1q2",
+        "text": "License Application - Automation Test Run",
+        "progress": 0,
+        "done": false,
+        "comments": []
       }
     ]
   }
