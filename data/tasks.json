@@ -699,6 +699,169 @@
         "done": false,
         "comments": []
       }
+    ],
+    "2026-12-18": [
+      {
+        "id": "mxh7y85ax69tvm",
+        "text": "Did You Know SharePoint Quiz edit",
+        "progress": 10,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxqyps7rhz5rpw",
+            "by": "Prerit",
+            "text": "Test",
+            "at": "2026-12-17T02:51:01.540Z"
+          }
+        ]
+      },
+      {
+        "id": "mxh7z1v973am3i",
+        "text": "Renewables Folder Structure",
+        "progress": 80,
+        "done": false,
+        "comments": [
+          {
+            "id": "legacy-mxh7z1v973am3i",
+            "by": "",
+            "at": null,
+            "text": "Did you followed up with them?"
+          },
+          {
+            "id": "mxmpjs0um01anu",
+            "by": "Prerit",
+            "text": "Yes, mapping into our sharepoint",
+            "at": "2026-12-14T03:23:19.756Z"
+          },
+          {
+            "id": "mxnwrlfsoexqeo",
+            "by": "Abhi",
+            "text": "We need Solar as well. I think only got Wind, check and follow up",
+            "at": "2026-12-14T23:33:03.856Z"
+          },
+          {
+            "id": "mxqyel99d34z1l",
+            "by": "Prerit",
+            "text": "I have asked Gustavo and David",
+            "at": "2026-12-17T02:42:19.245Z"
+          }
+        ]
+      },
+      {
+        "id": "mxh7zwr2zl2so1",
+        "text": "FTG Laptop for Migration",
+        "progress": 80,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxmplb1xa67i6x",
+            "by": "Prerit",
+            "text": "Requested from Justin, he had some doubts, which I cleared. Should be available soon from FTG",
+            "at": "2026-12-14T03:24:32.444Z"
+          },
+          {
+            "id": "mxo7jq8udcopoy",
+            "by": "Prerit",
+            "text": "Need to ask Bianca to create Profiles",
+            "at": "2026-12-15T04:34:59.169Z"
+          },
+          {
+            "id": "mxqyep9yv00jj7",
+            "by": "Prerit",
+            "text": "Spain has asked for an explanation, please check Abhi",
+            "at": "2026-12-17T02:42:24.441Z"
+          },
+          {
+            "id": "mxr60f3dxaw93m",
+            "by": "Prerit",
+            "text": "Email to Informatica Sent",
+            "at": "2026-12-17T06:15:11.541Z"
+          }
+        ]
+      },
+      {
+        "id": "mxpqskpiepytwt",
+        "text": "FTG Invoice App",
+        "progress": 20,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxpqt5afjle3wz",
+            "by": "Abhi",
+            "text": "This should be easy for you now and expecting it next week",
+            "at": "2026-12-16T06:21:51.732Z"
+          },
+          {
+            "id": "mxqyeuz3gdmaht",
+            "by": "Prerit",
+            "text": "I am working on Python Models for this application",
+            "at": "2026-12-17T02:42:31.610Z"
+          }
+        ]
+      },
+      {
+        "id": "mxquqg75svixdu",
+        "text": "Distribution Lists",
+        "progress": 10,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxqyeyn0718ud0",
+            "by": "Prerit",
+            "text": "Followed up with Jesus and Natxo",
+            "at": "2026-12-17T02:42:36.560Z"
+          }
+        ]
+      },
+      {
+        "id": "mxquqliflkjdw6",
+        "text": "LOA Albert",
+        "progress": 20,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxqyf2b4grhmpo",
+            "by": "Prerit",
+            "text": "Texted Albert",
+            "at": "2026-12-17T02:42:41.178Z"
+          }
+        ]
+      },
+      {
+        "id": "mxquqz33c85qjq",
+        "text": "Credit Notes FTG - Bianca",
+        "progress": 50,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxqyf5tkwae9hy",
+            "by": "Prerit",
+            "text": "Working with Bianca",
+            "at": "2026-12-17T02:42:45.684Z"
+          }
+        ]
+      },
+      {
+        "id": "mxqusa5rj0w1q2",
+        "text": "License Application - Automation Test Run",
+        "progress": 50,
+        "done": false,
+        "comments": [
+          {
+            "id": "mxr6a19sqg6ogf",
+            "by": "Prerit",
+            "text": "Successful with my bots",
+            "at": "2026-12-17T06:22:40.654Z"
+          }
+        ]
+      },
+      {
+        "id": "mxr6aa5cksxo7z",
+        "text": "Email Signatures",
+        "progress": 0,
+        "done": false,
+        "comments": []
+      }
     ]
   }
 }
